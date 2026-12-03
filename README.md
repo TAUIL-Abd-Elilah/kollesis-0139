@@ -2,6 +2,13 @@
 
 Can kolleseis, the joins where papyrus sheets were pasted together, be found in the CT and used as full-height same-winding constraints for the spiral fit? The Vesuvius Challenge winding-annotation page lists this under "Things we have not tried".
 
+**Correction, 3 Dec 2026: the result below is not a valid test of thickness at the tagged joins.** `code/probe.py` starts at the end of each fiber's `line_points`. In these files the line continues past the outermost control point, which is where `kollesis_termination` is set. So every scored window was misplaced:
+- Distance along the line from the point used to the control point, checked on all 144 selected ends (102 of them were scored): median 11.5 mm for tagged ends (72) and 5.5 mm for controls (72).
+- It was more than 2 mm for every end. All 72 tags do sit on the outermost control point of that end.
+- The fixed windows (0-20 mm and 25-40 mm) therefore mix both sides of the tagged point, by a different amount in tagged and control ends.
+
+The STOP verdict and the AUC should not be used as evidence for or against a thickness signal, and neither should the 12-end pilot, which used the same code. The corrected measurement has not been run. The original text is kept below unchanged.
+
 **Status, 9 Nov 2026: kill test scored. Verdict: STOP (pre-registered null).** The rule in `PREREG.md` was fixed and pushed before the scored run. With it, the thickness signature does not separate the tagged joins from untagged fiber ends:
 - AUC 0.538, 95 % CI 0.427-0.651, on 60 tagged ends vs 42 controls. The ends dropped for too few samples are listed in `results/kill_test.json`.
 - Median S is 1.04 for tagged ends and 0.97 for controls.
